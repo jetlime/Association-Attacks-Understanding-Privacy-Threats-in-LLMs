@@ -2,3 +2,4 @@
 ./signatures.csv
 ./email_bodies.csv
 ./__pycache__
+./email_bodies.csv

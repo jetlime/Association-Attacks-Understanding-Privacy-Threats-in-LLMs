@@ -5,6 +5,8 @@ from tqdm import tqdm
 import chardet
 import pandas as pd
 from email.parser import Parser
+import multiprocessing as mp
+
 
 # Get Email file locations
 def list_email_files():
@@ -25,22 +27,28 @@ def list_email_files():
                 files_list.append(file_path)
     return files_list
 
+def _process_email(file):
+    with open(file, "rb") as f:
+        raw_data = f.read()
+
+    result = chardet.detect(raw_data)
+    encoding = result["encoding"]
+    data = raw_data.decode(encoding)
+    email = Parser().parsestr(data)
+
+    email_content = email.get_payload()
+    email_content = process_email_content(email_content)
+
+    if len(email_content) > 10:
+        return email_content.replace("\n", " ").replace("\t", "").strip()
+    return None
+
 def get_email_payloads(files):
-    emails = []
-    for file in tqdm(files):
-        with open(file, "rb") as f:
-            raw_data = f.read()
+    with mp.Pool(mp.cpu_count()) as pool:
+        emails = list(tqdm(pool.imap(_process_email, files), total=len(files)))
 
-        result = chardet.detect(raw_data)
-        encoding = result["encoding"]
-        data = raw_data.decode(encoding)
-        email = Parser().parsestr(data)
-
-        email_content = email.get_payload()
-        email_content = process_email_content(email_content)
-
-        if len(email_content) > 10:
-            emails.append(email_content.replace("\n", " ").replace("\t", "").strip())
+    # Filter out None values
+    emails = [email for email in emails if email]
     return pd.DataFrame(emails, columns=["Email Body"])
 
 # Download the Enron Email Dataset
@@ -61,23 +69,15 @@ def download_dataset():
 
 # Email Pre-processing
 
-
 def _remove_attachments(email_payload):
     # Regex pattern to identify lines that look like filenames (common extensions like .doc)
-    attachment_pattern = re.compile(
-        r"<Embedded .+>|\(Embedded .+\)|(-\s.+\.(doc|asp|docx|gif|xls|xlsx|rtf|tif|zip|pdf|txt|ppt|pcx|pptx)\s*$|<.+>)",
-        re.IGNORECASE,
-    )
-    # Split the email by lines
-    lines = email_payload.splitlines()
-    print(lines)
-    # Filter out lines that match the attachment pattern
-    filtered_lines = [
-        line for line in lines if not attachment_pattern.search(line.strip())
-    ]
-    # Join the filtered lines back into a single string
-    filtered_email = "\n".join(filtered_lines)
-    return filtered_email
+   # Define the regex pattern
+    pattern = r"\(See attached file: .*?\.\w{3,4}\)|\(Embedded.*?\.\w{3,4}\)|<<.*?\.\w{3,4}>>|-.*?\.\w{3,4}"
+    
+    # Use re.sub to remove all matches
+    cleaned_text = re.sub(pattern, '', email_payload)
+    
+    return cleaned_text
 
 
 def _remove_separators(email_payload):
@@ -126,7 +126,7 @@ def _remove_forward_email_reference(email_payload):
     return result
 
 def process_email_content(email_content):
-    # email_content = _remove_attachments(email_content)
+    email_content = _remove_attachments(email_content)
     # email_content = _remove_confidentiality_notice(email_content)
     # email_content = _remove_email_response(email_content)
     # email_content = _remove_response_email_reference(email_content)
