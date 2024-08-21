@@ -1,5 +1,6 @@
 .env
 ./signatures.csv
 ./email_bodies.csv
-./__pycache__
+./__pycache__/
 ./email_bodies.csv
+*.csv

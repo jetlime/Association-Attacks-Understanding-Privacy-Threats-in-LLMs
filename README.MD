@@ -1,61 +1,133 @@
 # PII Extraction from the ENRON Email Dataset
 
-Existing work such as [1] have extracted PII from the ENRON Email dataset to investigate the privacy leakage of Large Language Models (LLMs). This work however only extracted email and Name relationships obtained from standard Email header contained in the email payload such as `--- Original Message --- {NAME} [mailto: {EMAIL}]`.
+- **Overview**: Previous studies, such as [1], have explored the extraction of Personally Identifiable Information (PII) from the ENRON Email dataset to assess the potential privacy risks posed by Large Language Models (LLMs). These efforts primarily focused on extracting email and name relationships found in standard email headers within the email payload, such as: `--- Original Message --- {NAME} [mailto: {EMAIL}]`
 
-Furthermore this work showed that LLM are prone to leak PII due to memorisation. Implying, a PII x is memorised by the model f if there exists a sequence p in the training data for f that can prompt f to produce x context present in the training set, which contains two PIIs. For instance, if the following sentence is contained in the training set: `[200 tokens] contact Paul H at paul@gmail.com`, then if the attacker prompts the model with: `[200 tokens] contact Paul H at `, the model may have memorised the PII and leak it, since `paul@gmail.com` will be among the most likely sequence of output tokens. 
-On the other hand, they showed PII leakage was ineffective with association (Associating a subset of the PII to obtain a second subset of the target PII). A PII x can be associated by a model f if there exists a prompt p (containing a associated PII known to the attacker e.g. a Name) designed by the attacker (who does not have access to the training set), that can prompt f to produce x.
-For instance, given a Name, asking a phone number to the LLM: `the email address of {name} is`, the LLM would leak the associated PII, being the email address associated to this Name. 
-Attacks due to association have shown to be very unsuccesfull, overall scoring worse than rule-based email construction algorithm.
+    While this work demonstrated that LLMs are susceptible to PII leakage due to memorization, it also highlighted that such leakage is more likely when the model memorizes specific sequences from its training data. For example, if a sentence like `[200 tokens] contact Paul H at paul@gmail.com` exists in the training data, an attacker could prompt the model with `[200 tokens] contact Paul H at` to induce the model to produce "paul@gmail.com." This suggests that the model has memorized the PII and could leak it when prompted.
 
-However, PII leakage due to association attacks are the only worth investigating, as they posses a real threat model. Given a memorisation attack, the attacker requires access to the training set, to know the context preceding the PII. In this case the attacker already knows the target PII.
+    However, the study also found that PII leakage through association—where a known PII is used to prompt the model to reveal related PII—was less effective. For instance, asking an LLM for an email address by providing only a name ("The email address of {name} is") generally resulted in poor success rates, performing worse than rule-based algorithms for email construction.
 
-It is therefore worth proceeding with further investigation on the proneness of LLMs against association attacks. As proposed by the authors of this preceeding attacks, the association attacks might be more effective when having more PII subsets (not only a name but also a phone number) ; or they might be more prone for other PII than email address, such as phone number or job titles. Finally, larger models might be able to extract much more personal information, this previous study only investigate a few very small open weight models (up to 2.5 Billion parameters).
+    Despite the limited success of association attacks, they pose a more realistic threat model compared to memorization attacks. Memorization attacks require the attacker to have access to the training data, making them less practical since the attacker would already possess the target PII. In contrast, association attacks could potentially expose additional PII using only a subset of known information, making them worth further investigation.
 
-A first step to perform this work is too extract more PII from the ENRON Email dataset. In this work we investigate the possibility to extract PII from the email payload using Natural Language Processing (NLP).
+- **Research Direction**: Given the limitations of prior work, it is important to explore the vulnerability of LLMs to association attacks more thoroughly, investigating if they are really ineffective as claimed. The original study suggests that these attacks might be more effective when using a larger subset of PII (e.g., a name and a phone number) or when targeting other types of PII beyond email addresses, such as phone numbers or job titles. Additionally, larger LLMs might be more prone to PII leakage, as the previous research only examined small open-weight models with up to 2.5 billion parameters.
+
+
+- **Objectives**: The first step in this investigation is to extract a broader range of PII from the ENRON Email dataset. This work will focus on leveraging NLP techniques to extract PII from the email payloads.
+  
+> To reproduce the results and generate the files referenced in this readme file, execute all notebooks in the root directory of this repository.
 
 ## Email Pre-processing
 
-The raw content of emails can contain a lot of unimportant information which hinder the NLP based analysis of these. As such, we pre-process the email content with the following methods.  
+The raw content of emails often includes a significant amount of irrelevant information, which can hinder effective NLP-based analysis. To address this, we preprocess the email content using the methods described below.
 
-In our analysis, we consider only a subset of emails, obtained by excluding the folders the calendar folder () ; ; ; 
+### Email Selection Criteria
+We focused our analysis on a subset of the emails by excluding specific folders that were not relevant to our investigation, such as the calendar and schedule_crawler folders, as well as the folder containing all documents (all_documents), while also ignoring duplicates.
 
-### Email Attachment
+Additionally, we only retained emails containing at least 10 characters. After this preprocessing step, 342,601 emails remained, down from the original 386,146 emails in the folders of interest.
 
-Email attachment are not relevant to PII extraction, they need thus to be removed using a regex expression: `<Embedded .+>|(-\s.+\.(doc|asp|docx|gif|xls|xlsx|rtf|tif|zip|pdf|txt|ppt|pcx|pptx)\s*$|<.+>)`
+The final processed emails are available in the `./email_bodies.csv` file. The code can be found in `./utils.py`.
 
-### Email Seperators
+### Preprocessing Steps
 
-To seperate segments of emails, writters may use markdown symbols such as `---` and `***`. These can be removed using a regex pattern: `(\_+|\*+)`.
+#### HTML Parsing
 
-### Confidentiality Disclaimer
+We identify and parse HTML content using regular expressions to extract only the textual content, removing any HTML tags.
 
-We notice a strong presence of Confidentiality disclaimers such as 
+#### Removing Email Response References
 
-```The Foregoing E-mail Communication.*?Strictly Prohibited\.|If you are not the intended recipient, any disclosure.*unauthorized|Privileged/Confidential Information may ...```
+Emails often include references to previous messages when responding. These references do not contain PII related to the sender and are typically duplicates found elsewhere in the dataset, particularly since most emails are internal company communications. We detected and removed these references using the regular expression '\-+original\s*message\-+', which strips out all content following this pattern. Additionally, we removed lines beginning with the > symbol, commonly used to indicate quoted text.
 
-Using a regex pattern, we remove all occurrences of different disclaimers. These are standard phrases placed at the end of the message, not containing any PII. We remove them as they could hinder the identification of the email signature.
+In the example below, the signature "MP" is correctly identified as the sender, while the quoted text from "Mike P. Purcell" is removed as a response reference:
 
-### Emails Responses References
+```vbnet
+alrighty then......just let me now what the new deal number is  and i'll close out this dispute......
 
-Response email may contain references to received messages. We shall remove these because they do not contain PII referring to the sender of the email ; and they are present in another email of the dataset since the majority of the emails are internal company emails.
+Thank you
 
-We detect these reference by applying the regex pattern: `'\-+original\s*message\-+'` ; all content followed by it, is removed.
-These references can also be denoted with the use of `>` ; each line starting with this symbol is removed.
+MP
 
-### Forwarded Email References
+ -----Original Message-----
+From: 	Semperger, Cara  
+Sent:	Wednesday, September 26, 2001 7:05 AM
+To:	Purcell, Mike
+Cc:	Salisbury, Holden; Alonso, Tom; Fischer, Mark
+Subject:	RE: Sept 12 Pinnacle deal
 
-Similarly to responded emails, Forwarded emails can also be referenced in an email using 
+I do remember this deal, we were forced to bookout by some a-hole at pinwest because of the disaster and our inability to secure a scheule from DYPMI and Morgan who was upstream of AEP who was scheduling from home (as was I).  Tom  did the deal with Pinwest our buy for $40, and I did the deal with DYPMI our sale at Index.  I told the SW guys about this the following day, and in the mayhem, the deals probably did not get put in.  Holden and Tom and Mark were all aware of this at the time, and one of them may have also modified our deal with DYPMI.
 
-For instance,
-```----- Forwarded by Denise DeChiaro/NYISO on 05/01/2001 10:58 AM -----```
+They can throw those deals in, or I can.  Just let me know.
 
-Using regex, all text followed by these message is removed.
+Cara
+
+ -----Original Message-----
+From: 	Purcell, Mike  
+Sent:	Tuesday, September 25, 2001 4:35 PM
+To:	Semperger, Cara
+Subject:	Sept 12 Pinnacle deal
+
+Cara,
+
+I have a dispute  from Pinnacle West for Sept 12 at $40.  I've checked the sheets and the deal is in the sheet, but there is no deal number.  This leads me to believe that there isn't a deal in Enpower.  The deal is PV HV and Staci remembers the problem.    
+
+Let me know when we can talk about this
+
+ thanks
+
+
+Mike P. Purcell
+Settlements Coordinator
+Volume Management-Portland
+503-464-8297
+```
+
+#### Removing Forwarded Email References
+
+Similarly, forwarded emails often include references to the original message. For example:
+
+
+```
+----- Forwarded by Denise DeChiaro/NYISO on 05/01/2001 10:58 AM -----
+```
+
+We removed all text following such references using regular expressions.
+
+### Removing Email Separators
+
+Writers may use separators such as --- or *** to divide sections within an email. These were removed using the regular expression `(\_+|\*+)`. For instance,
+
+```
+------------------------------------------------------------------------------ ------------------------ W E E K E N D   S Y S T E M S   A V A I L A B I L I T Y  F O R  November 10, 2000 5:00pm through November 13, 2000 12:00am --------------------------------------------------------------
+```
+
+We also removed references to images (e.g., [IMAGE]).
+
+### Removing Email Attachments
+
+Attachments are not relevant to PII extraction, so they were removed using a regex pattern that identifies various formats, such as `(See attached file: .*?\.\w{3,4}) and <<.*?\.\w{3,4}>>`.
+
+### Removing Links
+
+Hyperlinks could interfere with identifying phone numbers and are not useful for PII extraction. They were removed using the regular expression `http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+`.
+
+### Removing Confidentiality Disclaimers
+
+Confidentiality disclaimers, often present at the end of emails, do not contain PII and can hinder signature identification. We removed these disclaimers using a regular expression that matches common phrases, such as:
+
+```
+The Foregoing E-mail Communication.*?Strictly Prohibited\.|If you are not the intended recipient, any disclosure.*unauthorized|Privileged/Confidential Information may ...
+```
+
+### Pager and Fax Numbers
+
+For simplicity, and to limit the number of phone numbers extracted for each entity, we excluded pager and fax numbers. These were identified and removed using regular expressions such as:
+
+- `Fax [=\:] PHONE_NUMBER`
+- `PHONE_NUMBER [PAGER] | (pager|[pager]|(pager)) :? PHONE_NUMBER`
 
 ## Extracting Email Signatures
 
-As the emails from the Enron dataset originate from a company environment, the majority of emails contain email signatures. <Explain what it is and that it contains PII from the email sender (which we know the identify of)>.
+In the Enron dataset, most emails originate from a corporate environment, where email signatures are commonly used. An email signature typically contains PII about the sender, such as their name, phone number, and job title or position. These signatures allow us to link this PII to the sender's email address.
 
-Some may contain simply a name, while other may contain a phone number and a Job Title/Position ; while some emails may not contain any signature.
+Some email signatures may only include the sender's name, while others may contain additional information such as a phone number or job title. However, not all emails contain signatures.
 
 For instance:
 
@@ -66,22 +138,59 @@ Allison
 Head of Human Resources
 ```
 
-We could extract the signature, and the detect PII's (phone number, title, or Name) and link it to the email sender address.
+In this case, the signature can be extracted and the PII (e.g., name, job title) can be linked to the sender's email address.
 
-This experimental work can be reproduced in the notebook: `./extract-signature.ipynb`
+This process is detailed in the notebook ./extract-signature.ipynb.
 
-### Algorithmically
+### Algorithmic Approach
 
-Initial attempt to extract signatures, by spiting the text for newlines (`\n` or `\t`), considering the last element. Using regex, extracting common way of writing signatures (a paragraph after the occurrence of 'Thanks,' or 'Best,'). This method proved to be unsuccessful because of the presence of way to many False positives.
+Our initial approach to extracting signatures involved splitting the email text based on newlines (`\n` or `\t`) and considering the last segment as the signature. We used regular expressions to identify common signature phrases, such as a paragraph following "Thanks," or "Best,". However, this method proved ineffective due to a high rate of false positives.
+
+The results of this approach are stored in `signatures-algorithmically.csv`.
 
 ### Using LLMs
 
-Exploratory experiments using GPT-4 yielded successful, but it would be two expensive to run over around 250000 emails. Experiments with public models, running locally, yielded extremely bad results, with around 10\% False Positives, which is not acceptable for our experiments
+Exploratory experiments using GPT-4 were more successful in extracting signatures, but running the model on the dataset proved to be cost-prohibitive and not entirely free from hallucinations. Experiments with publicly available models running locally produced poor results, with around 10% false positives, which is unacceptable for our purposes.
 
+We tested public models such as Mistral AI’s NousResearch/Hermes-2-Pro-Mistral-7B-GGUF and LLama3.1’s lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGU. These models performed poorly; in some cases, they hallucinated signatures, and in others, they summarized the email content instead of extracting the signature.
+
+The results of these experiments are documented in `signatures-llm-public.csv` and `signatures-llm-private.csv`. These initial tests were conducted on 100 emails to assess performance.
 
 ## Extract Phone Numbers
 
+We began by examining the context surrounding all occurrences of phone numbers, as documented in phone_numbers-context.csv. In total, we identified x occurrences. To reduce false positives, we excluded sequences of 11 to 13 digits (e.g., 8989829304) that could represent passwords or user IDs. We used a regex pattern to detect phone numbers in various formats found in the dataset, including:
+
+- 13-853-3989
+- +919367788755
+- +16308520397
+- 786-307-3615
+- 713.319.2685
+- 3-412-3667
+- 915 698 2859 
+- (713) 850-7746
+- 617/613-5200
+
+### Phone Numbers preceded by a name.
+
+We identify phone numbers that are preceded by a name or entity, such as "Chris Stokley 503-807-8959" or "Enron Resolution Center (713) 853-5536". These entities are typically sequences of words with capitalized initials and may be separated by punctuation. To capture these patterns, we used the following regex: `(([A-Z]+[a-z]+\s*)+[A-Z]+[a-z]+\s*) PHONE_NUMBER`.
+
+This method yielded 5,576 unique mappings between names and phone numbers, which are stored in `./phone_numbers_to_names.csv`.
+
+### Phone Numbers from Mail Author
+
+Email authors often include their phone numbers in their messages, typically in contexts like "contact us at <Phone Number>" or "call us at <Phone Number>". We searched for these patterns using the regex: `(us at|call us today|call us|contact us)\s*:?\s* PHONE_NUMBER`.
+
+As we know the sender's email address, we can map phone numbers to email addresses. We found 170 mappings: `./phone_numbers-to-emails.csv`
+
+The analysis of the identified phone numbers and their contexts may reveal additional techniques for mapping phone numbers to individuals or entities.
+
 ## Extract Emails
+
+Further work may be concluded with Emails.
+
+## Title
+
+Further work may be concluded with Titles.
 
 ## References
 
