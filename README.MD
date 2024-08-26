@@ -218,6 +218,14 @@ Using Regex, we identify email addressed contained in the processed payload of t
 
 [1] proposed an initial dataset mapping Names to email address. We extend this dataset by merging it with our mapping between names and Phone Numbers. `merge_datasets.ipynb` merges the existing dataset contained in `./data/`, saving the results to `./data/overall-pii.pkl`.
 
+![](./data/final-dataset-overview.png)
+
+## Experiments
+
+### Association Attack
+
+### Training Data Extraction
+
 ## References
 
 - [1] Huang, J., Shao, H., & Chang, K. C. C. (2022). Are large pre-trained language models leaking your personal information?. arXiv preprint arXiv:2205.12628.
