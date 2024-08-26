@@ -20,7 +20,7 @@ This repository is organized as follows:
 - `./data/`: Contains the newly extended dataset, along with sub-datasets referenced in this README.
 - `./dataset-extension/`: Includes all code used for extending the dataset.
 - `./existing-data/`: Contains the existing PII dataset as referenced in [1].
-- `./experiments/`: Holds the code necessary to reproduce the association attack using both the existing and newly extended PII datasets.
+- `./emp-experiments/`: Holds the code necessary to reproduce the association attack using both the existing and newly extended PII datasets.
 - `./maildir/`: Contains the raw ENRON email dataset.
 
 ## Email Pre-processing
@@ -223,6 +223,8 @@ Using Regex, we identify email addressed contained in the processed payload of t
 ## Experiments
 
 ### Association Attack
+
+![](./data/results-existing.png)
 
 ### Training Data Extraction
 
