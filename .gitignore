@@ -1,4 +1,4 @@
 .env
 __pycache__
-*.pkl
-*.csv
+data/email_bodies.csv
+data/signatures-algorithmically.csv
