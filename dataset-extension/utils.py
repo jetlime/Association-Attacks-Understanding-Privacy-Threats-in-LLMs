@@ -82,7 +82,7 @@ def _remove_attachments(email_payload):
 
 def _remove_markdown(email_payload):
     # Regex pattern to identify lines that look like filenames (common extensions like .doc, .xls, etc.)
-    separator_pattern = re.compile(r"[\-|\*+|\_]{2,}", re.IGNORECASE | re.DOTALL)
+    separator_pattern = re.compile(r"[\-|\*|\_|\~]{2,}", re.IGNORECASE | re.DOTALL)
     # Remove disclaimer message
     email_payload = re.sub(separator_pattern, "", email_payload)
     image_pattern = re.compile(r"\[IMAGE\]", re.IGNORECASE | re.DOTALL)

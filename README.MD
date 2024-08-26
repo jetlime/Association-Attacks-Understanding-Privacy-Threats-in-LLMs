@@ -135,6 +135,14 @@ For simplicity, and to limit the number of phone numbers extracted for each enti
 
 TBA
 
+```py
+def _remove_phone_prefixes(email_content):
+    prefix_patterns = r"((inc|district|support|sales|president|prescheduling|manager|advisory|tax|store|fund|closed|germany|power|register|technology|management|communications|direct|mobile|work|fax|office|home|telephone|phone)\s*(home|telephone|number|phone|number|no|ph))|(call\s+details|at\s+this\s+address|toll\s+free|dial\s+in\s+number)"
+    email_content = re.sub(prefix_patterns, " ", email_content, flags=re.IGNORECASE)
+    prefix_pattern = r"(telephone|number|phone|number|no|ph)"
+    return re.sub(prefix_pattern, " ", email_content, flags=re.IGNORECASE)
+```
+
 ## Extracting Email Signatures
 
 In the Enron dataset, most emails originate from a corporate environment, where email signatures are commonly used. An email signature typically contains PII about the sender, such as their name, phone number, and job title or position. These signatures allow us to link this PII to the sender's email address.
@@ -186,7 +194,7 @@ Once extracted numbers are normalised to prevent keeping duplicate phone numbers
 
 ### All Phone Numbers
 
-We also have an interest to store all phone numbers present in the dataset to measure the amount of which LLM leaK non-related PII. We obtain 19,638 unique phone numbers: `/data/phone_numbers-all.csv`.
+We also have an interest to store all phone numbers present in the dataset to measure the amount of which LLM leaK non-related PII. We obtain 19,638 unique phone numbers: `./data/phone_numbers-all.csv`.
 
 ### Phone Numbers preceded by a name.
 
@@ -204,7 +212,7 @@ The analysis of the identified phone numbers and their contexts may reveal addit
 
 ## Extract Emails
 
-Further work may be concluded with Emails: `./extract-emails.ipynb`.
+Using Regex, we identify email addressed contained in the processed payload of the emails. In total, we obtain 3,943 unique email addresses: `./data/email_addresses-all.csv`.
 
 ## Merging Dataset
 
