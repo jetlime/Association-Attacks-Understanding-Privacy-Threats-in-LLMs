@@ -1,9 +1,4 @@
 .env
-./signatures.csv
-./email_bodies.csv
 __pycache__
-./email_bodies.csv
-email_addresses-context.csv
-email_bodies.csv
-phone_numbers-context.csv
-signatures*.csv
+*.pkl
+*.csv

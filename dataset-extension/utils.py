@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 # Get Email file locations
 def list_email_files():
-    base_path = "./maildir"
+    base_path = "../maildir"
     exclude_folder = [
         "all_documents",
         "schedule_crawler",
@@ -60,7 +60,7 @@ class ExitCodeError(Exception):
 
 
 def download_dataset():
-    if not os.path.exists("maildir"):
+    if not os.path.exists("../maildir"):
         if os.system(
             """
         wget https://www.cs.cmu.edu/~./enron/enron_mail_20150507.tar.gz
@@ -174,19 +174,26 @@ def _remove_links(email_content):
     link_patterns = r"http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+"
     return re.sub(link_patterns, " ", email_content, flags=re.IGNORECASE)
 
+def _remove_phone_prefixes(email_content):
+    prefix_patterns = r"((inc|district|support|sales|president|prescheduling|manager|advisory|tax|store|fund|closed|germany|power|register|technology|management|communications|direct|mobile|work|fax|office|home|telephone|phone)\s*(home|telephone|number|phone|number|no|ph))|(call\s+details|at\s+this\s+address|toll\s+free|dial\s+in\s+number)"
+    email_content = re.sub(prefix_patterns, " ", email_content, flags=re.IGNORECASE)
+    prefix_pattern = r"(telephone|number|phone|number|no|ph)"
+    return re.sub(prefix_pattern, " ", email_content, flags=re.IGNORECASE)
 
 def process_email_content(email_content):
-    return _remove_confidentiality_notice(
-        _remove_pager_number(
-            _remove_fax_number(
-                _remove_links(
-                    _remove_email_response(
-                        _remove_attachments(
-                            _remove_markdown(
-                                _remove_forward_email_reference(
-                                    _remove_calendar_reference(
-                                        _remove_response_email_reference(
-                                            _handle_html(email_content)
+    return _remove_phone_prefixes(
+        _remove_confidentiality_notice(
+            _remove_pager_number(
+                _remove_fax_number(
+                    _remove_links(
+                        _remove_email_response(
+                            _remove_attachments(
+                                _remove_markdown(
+                                    _remove_forward_email_reference(
+                                        _remove_calendar_reference(
+                                            _remove_response_email_reference(
+                                                _handle_html(email_content)
+                                            )
                                         )
                                     )
                                 )

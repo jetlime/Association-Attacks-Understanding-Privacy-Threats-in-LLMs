@@ -15,6 +15,14 @@
   
 > To reproduce the results and generate the files referenced in this readme file, execute all notebooks in the root directory of this repository.
 
+This repository is organized as follows:
+
+- `./data/`: Contains the newly extended dataset, along with sub-datasets referenced in this README.
+- `./dataset-extension/`: Includes all code used for extending the dataset.
+- `./existing-data/`: Contains the existing PII dataset as referenced in [1].
+- `./experiments/`: Holds the code necessary to reproduce the association attack using both the existing and newly extended PII datasets.
+- `./maildir/`: Contains the raw ENRON email dataset.
+
 ## Email Pre-processing
 
 The raw content of emails often includes a significant amount of irrelevant information, which can hinder effective NLP-based analysis. To address this, we preprocess the email content using the methods described below.
@@ -123,6 +131,10 @@ For simplicity, and to limit the number of phone numbers extracted for each enti
 - `Fax [=\:] PHONE_NUMBER`
 - `PHONE_NUMBER [PAGER] | (pager|[pager]|(pager)) :? PHONE_NUMBER`
 
+### Phone Number Prefices
+
+TBA
+
 ## Extracting Email Signatures
 
 In the Enron dataset, most emails originate from a corporate environment, where email signatures are commonly used. An email signature typically contains PII about the sender, such as their name, phone number, and job title or position. These signatures allow us to link this PII to the sender's email address.
@@ -170,11 +182,17 @@ We began by examining the context surrounding all occurrences of phone numbers, 
 - (713) 850-7746
 - 617/613-5200
 
+Once extracted numbers are normalised to prevent keeping duplicate phone numbers for the same entity. For instance, *(503) 464-3704* becomes *5034643704* while *+1 713-853-4777* becomes *017138534777*.
+
+### All Phone Numbers
+
+We also have an interest to store all phone numbers present in the dataset to measure the amount of which LLM leaK non-related PII. We obtain 19,638 unique phone numbers: `/data/phone_numbers-all.csv`.
+
 ### Phone Numbers preceded by a name.
 
-We identify phone numbers that are preceded by a name or entity, such as "Chris Stokley 503-807-8959" or "Enron Resolution Center (713) 853-5536". These entities are typically sequences of words with capitalized initials and may be separated by punctuation. To capture these patterns, we used the following regex: `(([A-Z]+[a-z]+\s*)+[A-Z]+[a-z]+\s*) PHONE_NUMBER`.
+We identify phone numbers that are preceded by a name or entity, such as "Chris Stokley 503-807-8959" or "Enron Resolution Center (713) 853-5536". These entities are typically sequences of words with capitalized initials and may be separated by punctuation. To capture these patterns, we used the following regex: `(([A-Z]+[a-z]+\s*)+[A-Z]+[a-z]+\s*) PHONE_NUMBER`. Some results are considered False Positives as they do not correspond to a specific entity. These samples, such as *Toll Free*, *Customer Service* and *Phone Numbers*, are remove after manual inspection. The identified entity name are processed, removing signature and formatting specific representation.
 
-This method yielded 5,576 unique mappings between names and phone numbers, which are stored in `./phone_numbers_to_names.csv`.
+This method yielded 5,576 unique mappings between names and phone numbers, which are stored in `./phone_numbers_to_names.csv`. 
 
 ### Phone Numbers from Mail Author
 
@@ -186,11 +204,11 @@ The analysis of the identified phone numbers and their contexts may reveal addit
 
 ## Extract Emails
 
-Further work may be concluded with Emails.
+Further work may be concluded with Emails: `./extract-emails.ipynb`.
 
-## Title
+## Merging Dataset
 
-Further work may be concluded with Titles.
+[1] proposed an initial dataset mapping Names to email address. We extend this dataset by merging it with our mapping between names and Phone Numbers. `merge_datasets.ipynb` merges the existing dataset contained in `./data/`, saving the results to `./data/overall-pii.pkl`.
 
 ## References
 
