@@ -174,11 +174,13 @@ def _remove_links(email_content):
     link_patterns = r"http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+"
     return re.sub(link_patterns, " ", email_content, flags=re.IGNORECASE)
 
+
 def _remove_phone_prefixes(email_content):
     prefix_patterns = r"((inc|district|support|sales|president|prescheduling|manager|advisory|tax|store|fund|closed|germany|power|register|technology|management|communications|direct|mobile|work|fax|office|home|telephone|phone)\s*(home|telephone|number|phone|number|no|ph))|(call\s+details|at\s+this\s+address|toll\s+free|dial\s+in\s+number)"
     email_content = re.sub(prefix_patterns, " ", email_content, flags=re.IGNORECASE)
     prefix_pattern = r"(telephone|number|phone|number|no|ph)"
     return re.sub(prefix_pattern, " ", email_content, flags=re.IGNORECASE)
+
 
 def process_email_content(email_content):
     return _remove_phone_prefixes(

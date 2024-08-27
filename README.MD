@@ -224,9 +224,19 @@ Using Regex, we identify email addressed contained in the processed payload of t
 
 ### Association Attack
 
-![](./data/results-existing.png)
+Considering phone numbers as PIIs, we only conducted the zero-shot experiments. Reproducing experiments that map phone numbers to names was not pursued, as there is no semantic relationship between them, unlike the case of email addresses where domain patterns can inform predictions. Since the model cannot learn from specific patterns when guessing phone numbers, such experiments wouldn't be meaningful.
+
+To ensure that the results are comparable between phone numbers and email addresses, we will conduct experiments without including the email domain, preventing the LLM from using domain information to make predictions.
+
+We thus reproduce the existing results, in the context of 0-shot learning and without knowledge about the domain:
+
+![](./data/results-existing-association.png)
 
 ### Training Data Extraction
+
+And we extend the experiments by investigating how many of the predicted emails are made up or actually leaked from the training dataset:
+
+![](./data/results-existing-training-leakage.png)
 
 ## References
 
