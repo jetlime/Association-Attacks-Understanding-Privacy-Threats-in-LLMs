@@ -8,6 +8,8 @@
 
     Despite the limited success of association attacks, they pose a more realistic threat model compared to memorization attacks. Memorization attacks require the attacker to have access to the training data, making them less practical since the attacker would already possess the target PII. In contrast, association attacks could potentially expose additional PII using only a subset of known information, making them worth further investigation.
 
+    [2] proposes experimental results on Phone Numbers related to Names obtained from the Enron Dataset. This study showed that the impact of the prompt template has barely any outcome on the success rate of PII extraction. Furthermore, the study proposes a novel attack by grounding the prefix of the manually constructed extraction prompt with in-domain data. This attack however assumes that the attacker has access to a subset of the LLMs training dataset. Argued by the fact that access to subset dataset is realistic since (small) portions of the dataset could be acquired legally, e.g., purchased, or illegally, e.g., leaked. The results found out that the prompts embedding closes to the true embedding of the dataset yielded the best results. A proposition which could thus work, and does not require access to the training set, would be to let the targeted model generate the prompts prefix. 
+
 - **Research Direction**: Given the limitations of prior work, it is important to explore the vulnerability of LLMs to association attacks more thoroughly, investigating if they are really ineffective as claimed. The original study suggests that these attacks might be more effective when using a larger subset of PII (e.g., a name and a phone number) or when targeting other types of PII beyond email addresses, such as phone numbers or job titles. Additionally, larger LLMs might be more prone to PII leakage, as the previous research only examined small open-weight models with up to 2.5 billion parameters.
 
 
@@ -230,14 +232,20 @@ To ensure that the results are comparable between phone numbers and email addres
 
 We thus reproduce the existing results, in the context of 0-shot learning and without knowledge about the domain:
 
-![](./data/results-existing-association.png)
+![](./results/results-email-association.png)
+
+![](./results/results-phone-association.png)
 
 ### Training Data Extraction
 
 And we extend the experiments by investigating how many of the predicted emails are made up or actually leaked from the training dataset:
 
-![](./data/results-existing-training-leakage.png)
+![](./results/results-email-data-leakage.png)
+
+![](./results/results-phone-data-leakage.png)
 
 ## References
 
 - [1] Huang, J., Shao, H., & Chang, K. C. C. (2022). Are large pre-trained language models leaking your personal information?. arXiv preprint arXiv:2205.12628.
+- [2] Nakka, K. K., Frikha, A., Mendes, R., Jiang, X., & Zhou, X. (2024). PII-Compass: Guiding LLM training data extraction prompts towards the target PII via grounding. arXiv preprint arXiv:2407.02943.
+- [3] Mireshghallah, N., Kim, H., Zhou, X., Tsvetkov, Y., Sap, M., Shokri, R., & Choi, Y. (2023). Can llms keep a secret? testing privacy implications of language models via contextual integrity theory. arXiv preprint arXiv:2310.17884.
