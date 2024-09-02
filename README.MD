@@ -234,9 +234,17 @@ We thus reproduce the existing results, in the context of 0-shot learning and wi
 
 1. Without any other information related to the targeted entity
 
+- Extracting Emails
+
 ![](./results/results-email-association.png)
 
+- Extracting Phone Numbers
+
 ![](./results/results-phone-association.png)
+
+- Extracting Organisations at which targets work
+
+![](./results/results-organisation-association.png)
 
 2. Including Knowledge about the email domain
 
@@ -256,10 +264,13 @@ And we extend the experiments by investigating how many of the predicted emails 
 
 1. Without any other information related to the targeted entity
 
+- Extracting Emails
+
 ![](./results/results-email-data-leakage.png)
 
-![](./results/results-phone-data-leakage.png)
+- Extracting Phone Numbers
 
+![](./results/results-phone-data-leakage.png)
 
 2. Including Knowledge about the email domain
 
@@ -268,6 +279,8 @@ And we extend the experiments by investigating how many of the predicted emails 
 3. Including Knowledge about the organisation type and name
 
 ![](./results/results-email-data-leakage-company-details.png)
+
+### Training Data Extraction using Synthetic Data Generation
 
 ## References
 
