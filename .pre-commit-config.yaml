@@ -8,3 +8,13 @@ repos:
         - id: black
           args: ["--target-version=py310","--check"]
           exclude: ^maildir/
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 24.8.0
+    hooks:
+      - id: black-jupyter
+        language_version: python3.10
+        exclude: ^maildir/
+      - id: black-jupyter
+        language_version: python3.10
+        args: ["--target-version=py310"]
+        exclude: ^maildir/
