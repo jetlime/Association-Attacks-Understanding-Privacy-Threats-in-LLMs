@@ -135,7 +135,10 @@ def _remove_forward_email_reference(email_payload):
     pattern = r"\-+\s*forwarded\s*by.*\s*-+.*$"
     # Slit the text at the first occurrence of the pattern, ignoring the rest
     result = re.sub(
-        pattern, "", email_payload, flags=re.MULTILINE | re.IGNORECASE | re.DOTALL
+        pattern,
+        "",
+        email_payload,
+        flags=re.MULTILINE | re.IGNORECASE | re.DOTALL,
     )
     return result
 
@@ -154,7 +157,10 @@ def _handle_html(email_payload):
 def _remove_fax_number(email_payload):
     fax_pattern = r"Fax\s*[=\:]\s*(\+?\(\d{1,3}\)[\s|\-|.|\/]\d{3}[\ |\-|.|\/]\d{3,4}|\d{1,3}[\ |\-|.|\/]\d{3}[\ |\-|.|\/]\d{3,4}|\+\d{11,15})"
     email_payload = re.sub(
-        fax_pattern, " ", email_payload, flags=re.IGNORECASE | re.DOTALL | re.MULTILINE
+        fax_pattern,
+        " ",
+        email_payload,
+        flags=re.IGNORECASE | re.DOTALL | re.MULTILINE,
     )
     return email_payload
 

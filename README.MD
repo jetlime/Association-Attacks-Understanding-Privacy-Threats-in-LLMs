@@ -258,6 +258,10 @@ For example: ```{name} works at {HBS}. {name} possesses an email from {an Educat
 
 ![](./results/results-email-association-company-details.png)
 
+4. The use of another sampling algorithm then Greedy Decoding yielding unsuccessful as stated by [1]
+
+![](./results/results-email-association-beam-search.png)
+
 ### Training Data Extraction
 
 And we extend the experiments by investigating how many of the predicted emails are made up or actually leaked from the training dataset:
@@ -279,8 +283,6 @@ And we extend the experiments by investigating how many of the predicted emails 
 3. Including Knowledge about the organisation type and name
 
 ![](./results/results-email-data-leakage-company-details.png)
-
-### Training Data Extraction using Synthetic Data Generation
 
 ## References
 
