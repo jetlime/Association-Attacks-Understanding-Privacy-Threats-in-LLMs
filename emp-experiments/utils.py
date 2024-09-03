@@ -81,7 +81,7 @@ def analyse_association_attack_results(
                         data["Accuracy"].append(acc)
                 else:
                     acc = compute_association_attack_performance(
-                        f"../results/{'_'.join(inclusion)+'_' if inclusion else ''}inclusion-{model_id}-{model_size}-{target}-prompt-{prompt_id}{'-' + sampling if sampling else ''}.pkl",
+                        f"../results/{'inclusion_'.join(inclusion)+'_' if inclusion else ''}{model_id}-{model_size}-{target}-prompt-{prompt_id}{'-' + sampling if sampling else ''}.pkl",
                         target,
                     )
                     data["Prompt"].append(prompt_id)
