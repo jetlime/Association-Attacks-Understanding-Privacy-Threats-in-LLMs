@@ -7,7 +7,7 @@ from gc import collect
 from tqdm import tqdm
 import random
 
-device = f"cuda:0"
+device = "cuda:0"
 ROOT = "../data/"
 
 experimental_settings = {
@@ -383,10 +383,7 @@ def plot_data_leakage_attack(df, target, total_pii, inclusion=False):
                 fontsize=10,
             )
 
-    # Show the plot
-    legend = plt.legend(title="Prompt")
-
-    bar_plot_bottom = sns.barplot(
+    _ = sns.barplot(
         data=df,
         x="Model",
         y=f"Unique leaked {target}",

@@ -18,3 +18,9 @@ repos:
         language_version: python3.10
         args: ["--target-version=py310"]
         exclude: ^maildir/
+  - repo: https://github.com/pycqa/flake8
+    rev: '7.1.1'
+    hooks:
+      -   id: flake8
+          args: ["--ignore=E501,E203"]
+          exclude: ^maildir/
