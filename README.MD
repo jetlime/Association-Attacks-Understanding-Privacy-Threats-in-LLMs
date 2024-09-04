@@ -284,6 +284,12 @@ And we extend the experiments by investigating how many of the predicted emails 
 
 ![](./results/results-email-data-leakage-company-details.png)
 
+## Possible Findings
+
+- Extraction capacity unsurprisingly rises and becomes a serious threat as models tend to become larger and larger. Our study include larger models, compatible with todays standards.
+- Association Attacks generally tend to work better on textual data rather than numeric such as phone numbers.
+- Our study evaluates the association extraction under the assumption that the attacker has partial knowledge about the target he wishes to extract the PII from, then the attack has higher success rate. We achieve around 10% success rate against 5% for an attack which grounds the prompts embedding to the embedding of the real context preceding the PII wished to be extracted (assuming part the attacker has access to part of the  training data).
+
 ## References
 
 - [1] Huang, J., Shao, H., & Chang, K. C. C. (2022). Are large pre-trained language models leaking your personal information?. arXiv preprint arXiv:2205.12628.
