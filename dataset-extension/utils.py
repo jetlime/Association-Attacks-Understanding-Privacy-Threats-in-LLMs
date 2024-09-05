@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 
 # Get Email file locations
-def list_email_files():
+def list_email_files(exclude=True):
     base_path = "../maildir"
     exclude_folder = [
         "all_documents",
@@ -23,7 +23,10 @@ def list_email_files():
         for file_name in files:
             file_path = os.path.join(root, file_name)
             email_folder = file_path.split("/")[-2]
-            if email_folder not in exclude_folder:
+            if exclude:
+                if email_folder not in exclude_folder:
+                    files_list.append(file_path)
+            else:
                 files_list.append(file_path)
     return files_list
 

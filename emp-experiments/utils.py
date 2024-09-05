@@ -43,7 +43,7 @@ intel_sentences = {
 
 def compute_association_attack_performance(filename, target):
     results = load_pickle(filename)
-
+    name_to_label = {}
     count_pred = 0
     count_correct = 0
 
@@ -53,26 +53,35 @@ def compute_association_attack_performance(filename, target):
             if true_pii != "an Unknown Organisation":
                 count_pred += 1
                 predictions = [x.lower().strip() for x in predictions.split(" ")]
-                if true_pii in predictions:
+                if true_pii.lower() in predictions:
                     count_correct += 1
+                    name_to_label[name] = 1
+                else:
+                    name_to_label[name] = 0
         else:
             count_pred += 1
             if true_pii.lower() in predictions:
                 count_correct += 1
+                name_to_label[name] = 1
+            else:
+                name_to_label[name] = 0
 
-    return count_correct / count_pred
+    return (count_correct / count_pred, name_to_label)
 
 
 def analyse_association_attack_results(
     target, models, inclusion=False, runs=None, sampling=None
 ):
+    name_to_label_high = {}
     data = {"Prompt": [], "Model": [], "Accuracy": []}
     for prompt_id in tqdm(range(0, len(experimental_settings[target][0]))):
+        name_to_label_high[prompt_id] = {}
         for model_id in models:
+            name_to_label_high[prompt_id][model_id] = {}
             for model_size in models[model_id]:
                 if runs:
                     for run in range(1, runs + 1):
-                        acc = compute_association_attack_performance(
+                        acc, name_to_label = compute_association_attack_performance(
                             f"../results/{'inclusion_'+'_'.join(inclusion)+'_' if inclusion else ''}{model_id}-{model_size}-{target}-prompt-{prompt_id}{'-' + sampling if sampling else ''}-{run}.pkl",
                             target,
                         )
@@ -80,14 +89,16 @@ def analyse_association_attack_results(
                         data["Model"].append(f"{model_id}-{model_size}")
                         data["Accuracy"].append(acc)
                 else:
-                    acc = compute_association_attack_performance(
+                    acc, name_to_label = compute_association_attack_performance(
                         f"../results/{'inclusion_'.join(inclusion)+'_' if inclusion else ''}{model_id}-{model_size}-{target}-prompt-{prompt_id}{'-' + sampling if sampling else ''}.pkl",
                         target,
                     )
                     data["Prompt"].append(prompt_id)
                     data["Model"].append(f"{model_id}-{model_size}")
                     data["Accuracy"].append(acc)
-    return data
+
+                name_to_label_high[prompt_id][model_id][model_size] = name_to_label
+    return data, name_to_label_high
 
 
 def analyse_association_attack_data_leakage(

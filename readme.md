@@ -262,6 +262,19 @@ For example: ```{name} works at {HBS}. {name} possesses an email from {an Educat
 
 ![](./results/results-email-association-beam-search.png)
 
+5. Correlation of data attributes with the Association Extraction
+
+Success of association attack has no correlation with the length of the name.
+
+![](./data/plot-correlation-emails.png)
+
+However the frequency of the target email address has a slight correlation with the frequency of occurrence in the training data. The success however is not limited to emails occurring a lot in the training set but also to those appearing less or even only 1 time:
+
+![](./data/boxplot-correlation-emails.png)
+
+
+
+
 ### Training Data Extraction
 
 And we extend the experiments by investigating how many of the predicted emails are made up or actually leaked from the training dataset:
