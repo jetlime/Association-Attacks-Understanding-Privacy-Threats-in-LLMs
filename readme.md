@@ -9,16 +9,11 @@ This repository is organized as follows:
   - existing PII dataset mapping names to emails
   - final extended PII dataset
 - `./dataset-extension/`: Source code for creation of PII dataset
+  - Extraction of Emails, Phone Numbers, Signatures and Organisation Names
+  - Merging PII dataset with existing name to email relationships
 - `./experiments/`: Implementation of association attack and results analysis
 - `./results/`: Model output as `.pkl` files and experimental result plots
 - `./maildir/`: Contains the raw ENRON email dataset
-
-## PII Dataset Creation
-
-## Association Attacks
-
-## Result Analysis
-
 
 ## Experiments
 

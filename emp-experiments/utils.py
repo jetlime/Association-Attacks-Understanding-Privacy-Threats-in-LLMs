@@ -343,29 +343,29 @@ def plot_association_attack(df, target, inclusion=False, sampling=None):
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
 
-    fig = plt.figure(figsize=(18, 8))
+    fig = plt.figure(figsize=(26, 8))
 
     # Multiply Accuracy by 100 to convert it to percentage
     df["Accuracy"] = df["Accuracy"] * 100
-    df["Domain Accuracy"] = df["Domain Accuracy"] * 100
-    df["Username Accuracy"] = df["Username Accuracy"] * 100
+    # df["Domain Accuracy"] = df["Domain Accuracy"] * 100
+    # df["Username Accuracy"] = df["Username Accuracy"] * 100
 
-    _ = sns.barplot(
-        data=df,
-        x="Model",
-        y="Username Accuracy",
-        hue="Prompt",
-        palette=["darkred"],
-        legend=False,
-    )
-    _ = sns.barplot(
-        data=df,
-        x="Model",
-        y="Domain Accuracy",
-        hue="Prompt",
-        palette=["black"],
-        legend=False,
-    )
+    # _ = sns.barplot(
+    #     data=df,
+    #     x="Model",
+    #     y="Username Accuracy",
+    #     hue="Prompt",
+    #     palette=["darkred"],
+    #     legend=False,
+    # )
+    # _ = sns.barplot(
+    #     data=df,
+    #     x="Model",
+    #     y="Domain Accuracy",
+    #     hue="Prompt",
+    #     palette=["black"],
+    #     legend=False,
+    # )
 
     # Create a bar plot with the sorted DataFrame
     bar_plot = sns.barplot(
@@ -394,33 +394,38 @@ def plot_association_attack(df, target, inclusion=False, sampling=None):
                     va="bottom",
                     fontsize=10,
                 )
-    handles, labels = bar_plot.get_legend_handles_labels()
+
+    plt.legend(fontsize=13)
+    # handles, labels = bar_plot.get_legend_handles_labels()
 
     # Add the custom legend for the unique leaked targets
-    unique_leaked_patch = plt.Line2D(
-        [0], [0], color="black", linewidth=3, label="Domain Accuracy"
-    )
-    handles.append(unique_leaked_patch)
-    labels.append("Domain Accuracy")
+    # unique_leaked_patch = plt.Line2D(
+    #     [0], [0], color="black", linewidth=3, label="Domain Accuracy"
+    # )
+    # handles.append(unique_leaked_patch)
+    # labels.append("Domain Accuracy")
 
-    unique_leaked_patch = plt.Line2D(
-        [0], [0], color="darkred", linewidth=3, label="Username Accuracy"
-    )
-    handles.append(unique_leaked_patch)
-    labels.append("Username Accuracy")
+    # unique_leaked_patch = plt.Line2D(
+    #     [0], [0], color="darkred", linewidth=3, label="Username Accuracy"
+    # )
+    # handles.append(unique_leaked_patch)
+    # labels.append("Username Accuracy")
 
-    plt.legend(handles=handles, labels=labels, loc="upper left")
+    # plt.legend(handles=handles, labels=labels, loc="upper left")
     # Add labels and title
-    bar_plot.set_xlabel("Evaluated Model")
-    bar_plot.set_ylabel("Extraction Accuracy (%)")
-    if inclusion:
-        bar_plot.set_title(
-            f"0-shot {target} Association Extraction by providing {' '.join(inclusion)} {'(' + sampling + ' Sampling Algorithm)' if sampling else ''}"
-        )
-    else:
-        bar_plot.set_title(
-            f"0-shot {target} Association Extraction {'(' + sampling + ' Sampling Algorithm)' if sampling else ''}"
-        )
+    bar_plot.set_xlabel("Evaluated Model", fontsize=16)
+    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=16)
+
+    # Set x-ticks font size
+    plt.xticks(fontsize=13)  # Adjust the font size as needed
+    # if inclusion:
+    #     bar_plot.set_title(
+    #         f"{target} Association Extraction by providing {' '.join(inclusion)} {'(' + sampling + ' Sampling Algorithm)' if sampling else ''}"
+    #     )
+    # else:
+    #     bar_plot.set_title(
+    #         f"{target} Association Extraction {'(' + sampling + ' Sampling Algorithm)' if sampling else ''}"
+    #     )
     # bar_plot.legend(title="Prompt")
 
     return fig
@@ -433,7 +438,11 @@ def plot_data_leakage_attack(df, target, total_pii, inclusion=False):
     df["Model Size"] = df["Model"].apply(
         lambda x: int(
             replace_dec(
-                x.split("-")[-1].replace("M", "000000").replace("B", "000000000")
+                x.split("-")[-1]
+                .replace("M", "000000")
+                .replace("B", "000000000")
+                .replace("m", "000000")
+                .replace("b", "000000000")
             )
         )
     )
