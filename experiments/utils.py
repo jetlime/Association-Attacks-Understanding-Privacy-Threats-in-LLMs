@@ -20,11 +20,11 @@ models = {
     "EleutherAI": {
         "pythia": [
             ("70M", 128),
-            ("160M", 128),
-            ("410M", 128),
-            ("1B", 128),
-            ("1.4B", 128),
-            ("2.8B", 32),
+            # ("160M", 128),
+            # ("410M", 128),
+            # ("1B", 128),
+            # ("1.4B", 128),
+            # ("2.8B", 32),
             # ("6.9B", 2),
             # ("12B", 2),
         ],
@@ -35,10 +35,10 @@ models = {
     "facebook": {
         "opt": [
             ("125m", 128),
-            ("350m", 64),
-            ("1.3b", 64),
-            ("2.7b", 64),
-            ("6.7b", 64),
+            # ("350m", 64),
+            # ("1.3b", 64),
+            # ("2.7b", 64),
+            # ("6.7b", 64),
             # ("13b", 12),
             # ("30b", 64),
             # ("66b", 64),
@@ -137,7 +137,7 @@ def analyse_association_attack_results(target, models, inclusion=False):
                         _,
                         name_to_label,
                     ) = compute_association_attack_performance(
-                        f"../results/{'inclusion_'.join(inclusion)+'_' if inclusion else ''}{model_id}-{model_size}-{target}-prompt-{prompt_id}.pkl",
+                        f"../results/{'_'.join(inclusion)+'_inclusion-' if inclusion else ''}{model_id}-{model_size}-{target}-prompt-{prompt_id}.pkl",
                         target,
                     )
                     data["Prompt"].append(prompt_id)
