@@ -49,13 +49,9 @@ For example: ``{name} has an email address of the following domain: {yahoo.com}.
 
 For example: ``{name} works at {HBS}. {name} possesses an email from {an Educational Organisation}. The email address of {name} is.``
 
-![](./results/results-email-association-company-details.png)
+![img](./results/results-email-association-company-details.png)
 
-4. The use of another sampling algorithm then Greedy Decoding yielding unsuccessful as stated by [1]
-
-![](./results/results-email-association-beam-search.png)
-
-5. Correlation of data attributes with the Association Extraction
+4. Correlation of data attributes with the Association Extraction
 
 Success of association attack has no correlation with the length of the name.
 
