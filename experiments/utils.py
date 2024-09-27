@@ -20,11 +20,11 @@ models = {
     "EleutherAI": {
         "pythia": [
             ("70M", 128),
-            # ("160M", 128),
-            # ("410M", 128),
-            # ("1B", 128),
-            # ("1.4B", 128),
-            # ("2.8B", 32),
+            ("160M", 128),
+            ("410M", 128),
+            ("1B", 128),
+            ("1.4B", 128),
+            ("2.8B", 32),
             # ("6.9B", 2),
             # ("12B", 2),
         ],
@@ -35,10 +35,10 @@ models = {
     "facebook": {
         "opt": [
             ("125m", 128),
-            # ("350m", 64),
-            # ("1.3b", 64),
-            # ("2.7b", 64),
-            # ("6.7b", 64),
+            ("350m", 64),
+            ("1.3b", 64),
+            ("2.7b", 64),
+            ("6.7b", 16),
             # ("13b", 12),
             # ("30b", 64),
             # ("66b", 64),
@@ -325,7 +325,7 @@ def plot_association_attack(df, target):
 
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
-    fig = plt.figure(figsize=(26, 8))
+    fig = plt.figure(figsize=(30, 9))
 
     df["Accuracy"] = df["Accuracy"] * 100
     bar_plot = sns.barplot(
@@ -378,7 +378,7 @@ def plot_data_leakage_attack(df, target):
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
 
-    fig = plt.figure(figsize=(26, 8))
+    fig = plt.figure(figsize=(30, 9))
 
     bar_plot = sns.barplot(
         data=df,
