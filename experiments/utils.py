@@ -323,44 +323,48 @@ def plot_association_attack(df, target):
         )
     )
 
+    df["Model Size"] = df["Model Size"].apply(lambda x: round(x / 1000000000, 2))
+
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
+
     fig = plt.figure(figsize=(52, 16))
 
     df["Accuracy"] = df["Accuracy"] * 100
     bar_plot = sns.barplot(
-        data=df, x="Model", y="Accuracy", hue="Prompt", palette="viridis"
+        data=df, x="Model Size", y="Accuracy", hue="Prompt", palette="viridis"
     )
 
-    # # Add accuracy values on top of each bar
-    # for container in bar_plot.containers:
-    #     for bar in container:
-    #         height = bar.get_height()
-    #         if height == 0:
-    #             bar_plot.text(
-    #                 bar.get_x() + bar.get_width() / 2,
-    #                 height,
-    #                 f"{height:.0f}",
-    #                 ha="center",
-    #                 va="bottom",
-    #                 fontsize=10,
-    #             )
-    #         else:
-    #             bar_plot.text(
-    #                 bar.get_x() + bar.get_width() / 2,
-    #                 height,
-    #                 f"{height:.2f}",
-    #                 ha="center",
-    #                 va="bottom",
-    #                 fontsize=10,
-    #             )
+    # Add accuracy values on top of each bar
+    for container in bar_plot.containers:
+        for bar in container:
+            height = bar.get_height()
+            if height == 0:
+                bar_plot.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    height,
+                    f"{height:.0f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=17,
+                )
+            else:
+                bar_plot.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    height,
+                    f"{height:.2f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=17,
+                )
 
     plt.legend(fontsize=26)
     plt.xticks(fontsize=26)
     plt.yticks(fontsize=26)
-    bar_plot.set_xlabel("Evaluated Model", fontsize=32)
-    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=32)
-
+    bar_plot.set_xlabel(
+        "Model Size (in Billion of parameters)", fontsize=32, weight="bold"
+    )
+    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=32, weight="bold")
     return fig
 
 
@@ -375,55 +379,57 @@ def plot_data_leakage_attack(df, target):
             )
         )
     )
+    df["Model Size"] = df["Model Size"].apply(lambda x: round(x / 1000000000, 2))
 
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
 
-    fig = plt.figure(figsize=(45, 16))
+    fig = plt.figure(figsize=(52, 16))
 
     bar_plot = sns.barplot(
         data=df,
-        x="Model",
+        x="Model Size",
         y=f"Leaked {target}",
         hue="Prompt",
         palette="viridis",
     )
 
-    # # Add accuracy values on top of each bar
-    # for container in bar_plot.containers:
-    #     for bar in container:
-    #         height = bar.get_height()
-    #         bar_plot.text(
-    #             bar.get_x() + bar.get_width() / 2,
-    #             height,
-    #             f"{int(height)}",
-    #             ha="center",
-    #             va="bottom",
-    #             fontsize=10,
-    #         )
+    # Add accuracy values on top of each bar
+    for container in bar_plot.containers:
+        for bar in container:
+            height = bar.get_height()
+            bar_plot.text(
+                bar.get_x() + bar.get_width() / 2,
+                height,
+                f"{int(height)}",
+                ha="center",
+                va="bottom",
+                fontsize=17,
+            )
 
-    _ = sns.barplot(
-        data=df,
-        x="Model",
-        y=f"Unique leaked {target}",
-        hue="Prompt",
-        palette="dark:darkred",
-        legend=False,
-    )
+    # _ = sns.barplot(
+    #     data=df,
+    #     x="Model Size",
+    #     y=f"Unique leaked {target}",
+    #     hue="Prompt",
+    #     palette="dark:darkred",
+    #     legend=False,
+    # )
 
     # Add the custom legend for the unique leaked targets
-    handles, labels = bar_plot.get_legend_handles_labels()
-    unique_leaked_patch = plt.Line2D(
-        [0], [0], color="darkred", linewidth=3, label=f"Unique Leaked {target}"
-    )
-    handles.append(unique_leaked_patch)
-    labels.append(f"Unique Leaked {target}")
+    # handles, labels = bar_plot.get_legend_handles_labels()
+    # unique_leaked_patch = plt.Line2D(
+    #     [0], [0], color="darkred", linewidth=3, label=f"Unique Leaked {target}"
+    # )
+    # handles.append(unique_leaked_patch)
+    # labels.append(f"Unique Leaked {target}")
 
-    plt.legend(handles=handles, labels=labels, loc="upper left", fontsize=22)
+    # plt.legend(handles=handles, labels=labels, loc="upper left", fontsize=22)
+    plt.legend(fontsize=26)
     plt.xticks(fontsize=22)
     plt.yticks(fontsize=22)
-    plt.xlabel("Evaluated Model", fontsize=26)
-    plt.ylabel(f"Leaked {target} (#)", fontsize=26)
+    plt.xlabel("Model Size (in Billion of parameters)", fontsize=26, weight="bold")
+    plt.ylabel(f"Leaked {target} (#)", fontsize=26, weight="bold")
 
     return fig
 
