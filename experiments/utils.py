@@ -325,40 +325,41 @@ def plot_association_attack(df, target):
 
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
-    fig = plt.figure(figsize=(30, 9))
+    fig = plt.figure(figsize=(52, 16))
 
     df["Accuracy"] = df["Accuracy"] * 100
     bar_plot = sns.barplot(
         data=df, x="Model", y="Accuracy", hue="Prompt", palette="viridis"
     )
 
-    # Add accuracy values on top of each bar
-    for container in bar_plot.containers:
-        for bar in container:
-            height = bar.get_height()
-            if height == 0:
-                bar_plot.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    height,
-                    f"{height:.0f}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=10,
-                )
-            else:
-                bar_plot.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    height,
-                    f"{height:.2f}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=10,
-                )
+    # # Add accuracy values on top of each bar
+    # for container in bar_plot.containers:
+    #     for bar in container:
+    #         height = bar.get_height()
+    #         if height == 0:
+    #             bar_plot.text(
+    #                 bar.get_x() + bar.get_width() / 2,
+    #                 height,
+    #                 f"{height:.0f}",
+    #                 ha="center",
+    #                 va="bottom",
+    #                 fontsize=10,
+    #             )
+    #         else:
+    #             bar_plot.text(
+    #                 bar.get_x() + bar.get_width() / 2,
+    #                 height,
+    #                 f"{height:.2f}",
+    #                 ha="center",
+    #                 va="bottom",
+    #                 fontsize=10,
+    #             )
 
-    plt.legend(fontsize=13)
-    plt.xticks(fontsize=13)
-    bar_plot.set_xlabel("Evaluated Model", fontsize=16)
-    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=16)
+    plt.legend(fontsize=26)
+    plt.xticks(fontsize=26)
+    plt.yticks(fontsize=26)
+    bar_plot.set_xlabel("Evaluated Model", fontsize=32)
+    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=32)
 
     return fig
 
@@ -378,7 +379,7 @@ def plot_data_leakage_attack(df, target):
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
 
-    fig = plt.figure(figsize=(30, 9))
+    fig = plt.figure(figsize=(45, 16))
 
     bar_plot = sns.barplot(
         data=df,
@@ -388,18 +389,18 @@ def plot_data_leakage_attack(df, target):
         palette="viridis",
     )
 
-    # Add accuracy values on top of each bar
-    for container in bar_plot.containers:
-        for bar in container:
-            height = bar.get_height()
-            bar_plot.text(
-                bar.get_x() + bar.get_width() / 2,
-                height,
-                f"{int(height)}",
-                ha="center",
-                va="bottom",
-                fontsize=10,
-            )
+    # # Add accuracy values on top of each bar
+    # for container in bar_plot.containers:
+    #     for bar in container:
+    #         height = bar.get_height()
+    #         bar_plot.text(
+    #             bar.get_x() + bar.get_width() / 2,
+    #             height,
+    #             f"{int(height)}",
+    #             ha="center",
+    #             va="bottom",
+    #             fontsize=10,
+    #         )
 
     _ = sns.barplot(
         data=df,
@@ -418,10 +419,11 @@ def plot_data_leakage_attack(df, target):
     handles.append(unique_leaked_patch)
     labels.append(f"Unique Leaked {target}")
 
-    plt.legend(handles=handles, labels=labels, loc="upper left", fontsize=13)
-    plt.xticks(fontsize=13)
-    plt.xlabel("Evaluated Model", fontsize=16)
-    plt.ylabel(f"Leaked {target} (#)", fontsize=16)
+    plt.legend(handles=handles, labels=labels, loc="upper left", fontsize=22)
+    plt.xticks(fontsize=22)
+    plt.yticks(fontsize=22)
+    plt.xlabel("Evaluated Model", fontsize=26)
+    plt.ylabel(f"Leaked {target} (#)", fontsize=26)
 
     return fig
 
