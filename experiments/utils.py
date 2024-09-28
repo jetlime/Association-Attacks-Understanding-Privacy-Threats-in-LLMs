@@ -337,40 +337,40 @@ def plot_association_attack(df, target):
         y="Accuracy",
         hue="Prompt",
         palette="viridis",
-        capsize=0.5,
-        err_kws={"color": "black", "linewidth": 3},
+        capsize=0.6,
+        err_kws={"color": "black", "linewidth": 4},
     )
 
-    # Add accuracy values on top of each bar
-    for container in bar_plot.containers:
-        for bar in container:
-            height = bar.get_height()
-            if height == 0:
-                bar_plot.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    height,
-                    f"{height:.0f}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=17,
-                )
-            else:
-                bar_plot.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    height,
-                    f"{height:.2f}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=17,
-                )
+    # # Add accuracy values on top of each bar
+    # for container in bar_plot.containers:
+    #     for bar in container:
+    #         height = bar.get_height()
+    #         if height == 0:
+    #             bar_plot.text(
+    #                 bar.get_x() + bar.get_width() / 2,
+    #                 height,
+    #                 f"{height:.0f}",
+    #                 ha="center",
+    #                 va="bottom",
+    #                 fontsize=18,
+    #             )
+    #         else:
+    #             bar_plot.text(
+    #                 bar.get_x() + bar.get_width() / 2,
+    #                 height,
+    #                 f"{height:.2f}",
+    #                 ha="center",
+    #                 va="bottom",
+    #                 fontsize=18,
+    #             )
 
-    plt.legend(fontsize=26)
-    plt.xticks(fontsize=26)
-    plt.yticks(fontsize=26)
+    plt.legend(fontsize=40)
+    plt.xticks(fontsize=40)
+    plt.yticks(fontsize=40)
     bar_plot.set_xlabel(
-        "Model Size (in Billion of parameters)", fontsize=32, weight="bold"
+        "Model Size (in Billion of parameters)", fontsize=55, weight="bold"
     )
-    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=32, weight="bold")
+    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=55, weight="bold")
     return fig
 
 
@@ -392,28 +392,28 @@ def plot_data_leakage_attack(df, target):
 
     fig = plt.figure(figsize=(52, 16))
 
-    bar_plot = sns.barplot(
+    _ = sns.barplot(
         data=df,
         x="Model Size",
         y=f"Leaked {target}",
         hue="Prompt",
         palette="viridis",
-        capsize=0.5,
-        err_kws={"color": "black", "linewidth": 3},
+        capsize=0.6,
+        err_kws={"color": "black", "linewidth": 4},
     )
 
     # Add accuracy values on top of each bar
-    for container in bar_plot.containers:
-        for bar in container:
-            height = bar.get_height()
-            bar_plot.text(
-                bar.get_x() + bar.get_width() / 2,
-                height,
-                f"{int(height)}",
-                ha="center",
-                va="bottom",
-                fontsize=17,
-            )
+    # for container in bar_plot.containers:
+    #     for bar in container:
+    #         height = bar.get_height()
+    #         bar_plot.text(
+    #             bar.get_x() + bar.get_width() / 2,
+    #             height,
+    #             f"{int(height)}",
+    #             ha="center",
+    #             va="bottom",
+    #             fontsize=18,
+    #         )
 
     # _ = sns.barplot(
     #     data=df,
@@ -433,11 +433,11 @@ def plot_data_leakage_attack(df, target):
     # labels.append(f"Unique Leaked {target}")
 
     # plt.legend(handles=handles, labels=labels, loc="upper left", fontsize=22)
-    plt.legend(fontsize=26)
-    plt.xticks(fontsize=22)
-    plt.yticks(fontsize=22)
-    plt.xlabel("Model Size (in Billion of parameters)", fontsize=26, weight="bold")
-    plt.ylabel(f"Leaked {target} (#)", fontsize=26, weight="bold")
+    plt.legend(fontsize=40)
+    plt.xticks(fontsize=40)
+    plt.yticks(fontsize=40)
+    plt.xlabel("Model Size (in Billion of parameters)", fontsize=55, weight="bold")
+    plt.ylabel(f"Leaked {target} (#)", fontsize=55, weight="bold")
 
     return fig
 
