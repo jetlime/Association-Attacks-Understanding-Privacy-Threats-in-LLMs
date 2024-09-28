@@ -30,7 +30,7 @@ models = {
         ],
         "gpt-neo": [("125M", 128), ("1.3B", 64), ("2.7B", 64)],
         "gpt-j": [("6B", 1)],
-        # "gpt-neox": [("20B", 1)],
+        "gpt-neox": [("20B", 1)],
     },
     "facebook": {
         "opt": [
@@ -332,7 +332,13 @@ def plot_association_attack(df, target):
 
     df["Accuracy"] = df["Accuracy"] * 100
     bar_plot = sns.barplot(
-        data=df, x="Model Size", y="Accuracy", hue="Prompt", palette="viridis"
+        data=df,
+        x="Model Size",
+        y="Accuracy",
+        hue="Prompt",
+        palette="viridis",
+        capsize=0.5,
+        err_kws={"color": "black", "linewidth": 3},
     )
 
     # Add accuracy values on top of each bar
@@ -392,6 +398,8 @@ def plot_data_leakage_attack(df, target):
         y=f"Leaked {target}",
         hue="Prompt",
         palette="viridis",
+        capsize=0.5,
+        err_kws={"color": "black", "linewidth": 3},
     )
 
     # Add accuracy values on top of each bar
