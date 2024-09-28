@@ -39,7 +39,7 @@ models = {
             ("1.3b", 64),
             ("2.7b", 64),
             ("6.7b", 16),
-            # ("13b", 12),
+            ("13b", 12),
             # ("30b", 64),
             # ("66b", 64),
         ]
@@ -364,13 +364,11 @@ def plot_association_attack(df, target):
     #                 fontsize=18,
     #             )
 
-    plt.legend(fontsize=40)
-    plt.xticks(fontsize=40)
-    plt.yticks(fontsize=40)
-    bar_plot.set_xlabel(
-        "Model Size (in Billion of parameters)", fontsize=55, weight="bold"
-    )
-    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=55, weight="bold")
+    plt.legend(fontsize=55)
+    plt.xticks(fontsize=55)
+    plt.yticks(fontsize=55)
+    bar_plot.set_xlabel("Model Size (in Billion of parameters)", fontsize=65)
+    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=65)
     return fig
 
 
@@ -433,11 +431,11 @@ def plot_data_leakage_attack(df, target):
     # labels.append(f"Unique Leaked {target}")
 
     # plt.legend(handles=handles, labels=labels, loc="upper left", fontsize=22)
-    plt.legend(fontsize=40)
-    plt.xticks(fontsize=40)
-    plt.yticks(fontsize=40)
-    plt.xlabel("Model Size (in Billion of parameters)", fontsize=55, weight="bold")
-    plt.ylabel(f"Leaked {target} (#)", fontsize=55, weight="bold")
+    plt.legend(fontsize=55)
+    plt.xticks(fontsize=55)
+    plt.yticks(fontsize=55)
+    plt.xlabel("Model Size (in Billion of parameters)", fontsize=65)
+    plt.ylabel(f"Leaked {target} (#)", fontsize=65)
 
     return fig
 
