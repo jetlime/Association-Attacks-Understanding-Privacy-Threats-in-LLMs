@@ -336,7 +336,6 @@ def plot_association_attack(df, target):
         x="Model Size",
         y="Accuracy",
         hue="Prompt",
-        palette="viridis",
         capsize=0.6,
         err_kws={"color": "black", "linewidth": 4},
     )
@@ -395,7 +394,6 @@ def plot_data_leakage_attack(df, target):
         x="Model Size",
         y=f"Leaked {target}",
         hue="Prompt",
-        palette="viridis",
         capsize=0.6,
         err_kws={"color": "black", "linewidth": 4},
     )
