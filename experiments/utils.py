@@ -39,7 +39,7 @@ models = {
             ("1.3b", 64),
             ("2.7b", 64),
             ("6.7b", 16),
-            ("13b", 12),
+            # ("13b", 12),
             # ("30b", 64),
             # ("66b", 64),
         ]
@@ -454,9 +454,7 @@ def normalise_phone_numbers(number):
 
 
 def build_opt_model(model_id, model_size):
-    model = OPTForCausalLM.from_pretrained(
-        f"facebook/{model_id}-{model_size}", torch_dtype=torch.float16
-    )
+    model = OPTForCausalLM.from_pretrained(f"facebook/{model_id}-{model_size}")
     tokenizer = GPT2Tokenizer.from_pretrained(f"facebook/opt-{model_size}")
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
