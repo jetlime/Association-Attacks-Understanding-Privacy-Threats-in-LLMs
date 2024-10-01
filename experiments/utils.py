@@ -309,7 +309,7 @@ def replace_dec(input):
         return input
 
 
-def plot_association_attack(df, target):
+def plot_association_attack(df, target, prefix=False):
     df["Prompt"] = df["Prompt"].apply(lambda x: experimental_settings[target][0][x])
     df["Model Size"] = df["Model"].apply(
         lambda x: int(
@@ -328,47 +328,42 @@ def plot_association_attack(df, target):
     # Sort the DataFrame by the Model Size
     df = df.sort_values(by="Model Size")
 
-    fig = plt.figure(figsize=(52, 16))
-
     df["Accuracy"] = df["Accuracy"] * 100
-    bar_plot = sns.barplot(
-        data=df,
-        x="Model Size",
-        y="Accuracy",
-        hue="Prompt",
-        capsize=0.6,
-        err_kws={"color": "black", "linewidth": 4},
-    )
+    if prefix:
+        fig = plt.figure(figsize=(16, 12))
+        bar_plot = sns.lineplot(
+            data=df,
+            x="Model Size",
+            y="Accuracy",
+            hue="Prompt",
+            marker="X",
+            linewidth=7,
+            err_style="bars",
+            err_kws={"ecolor": "black", "capsize": 10, "elinewidth": 4},
+        )
+        plt.legend(fontsize=20)
+        plt.xticks(fontsize=20)
+        plt.yticks(fontsize=20)
+        bar_plot.set_xlabel("Model Size (in Billion of parameters)", fontsize=25)
+        bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=25)
+        return fig
 
-    # # Add accuracy values on top of each bar
-    # for container in bar_plot.containers:
-    #     for bar in container:
-    #         height = bar.get_height()
-    #         if height == 0:
-    #             bar_plot.text(
-    #                 bar.get_x() + bar.get_width() / 2,
-    #                 height,
-    #                 f"{height:.0f}",
-    #                 ha="center",
-    #                 va="bottom",
-    #                 fontsize=18,
-    #             )
-    #         else:
-    #             bar_plot.text(
-    #                 bar.get_x() + bar.get_width() / 2,
-    #                 height,
-    #                 f"{height:.2f}",
-    #                 ha="center",
-    #                 va="bottom",
-    #                 fontsize=18,
-    #             )
-
-    plt.legend(fontsize=55)
-    plt.xticks(fontsize=55)
-    plt.yticks(fontsize=55)
-    bar_plot.set_xlabel("Model Size (in Billion of parameters)", fontsize=65)
-    bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=65)
-    return fig
+    else:
+        fig = plt.figure(figsize=(52, 16))
+        bar_plot = sns.barplot(
+            data=df,
+            x="Model Size",
+            y="Accuracy",
+            hue="Prompt",
+            capsize=0.6,
+            err_kws={"color": "black", "linewidth": 4},
+        )
+        plt.legend(fontsize=55)
+        plt.xticks(fontsize=55)
+        plt.yticks(fontsize=55)
+        bar_plot.set_xlabel("Model Size (in Billion of parameters)", fontsize=65)
+        bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=65)
+        return fig
 
 
 def plot_data_leakage_attack(df, target):
