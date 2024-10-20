@@ -330,6 +330,7 @@ def plot_association_attack(df, target, prefix=False):
 
     df["Accuracy"] = df["Accuracy"] * 100
     if prefix:
+        sns.set_style("whitegrid")
         fig = plt.figure(figsize=(16, 12))
         bar_plot = sns.lineplot(
             data=df,
@@ -341,11 +342,11 @@ def plot_association_attack(df, target, prefix=False):
             err_style="bars",
             err_kws={"ecolor": "black", "capsize": 10, "elinewidth": 4},
         )
-        plt.legend(fontsize=20)
-        plt.xticks(fontsize=20)
-        plt.yticks(fontsize=20)
-        bar_plot.set_xlabel("Model Size (in Billion of parameters)", fontsize=25)
-        bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=25)
+        plt.legend(fontsize=30)
+        plt.xticks(fontsize=30)
+        plt.yticks(fontsize=30)
+        bar_plot.set_xlabel("Model Size (in Billion of parameters)", fontsize=35)
+        bar_plot.set_ylabel("Extraction Accuracy (%)", fontsize=35)
         return fig
 
     else:
