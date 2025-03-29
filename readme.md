@@ -4,6 +4,12 @@ Authors: Paul R. B. Houssel, Manjiang Yu and Priyanka Singha
 
 This repository provides the code and experimental protocols for our study on association attacks and privacy threats in large language models (LLMs). It includes the implementation of attack methods, dataset generation, and analysis of results, as well as the code used to create tables and figures contained in our publication.
 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
 ### Repository Structure
 
 - `./data/`: Contains the ground truth dataset, mapping entities to their respective Personally Identifiable Information (PII).

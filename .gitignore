@@ -2,3 +2,4 @@
 __pycache__
 data/email_bodies.csv
 data/signatures-algorithmically.csv
+.venv
